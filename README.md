@@ -54,6 +54,9 @@ Install https://github.com/51bodila/awesome-grokbot-trading on your cloud comput
 > [!TIP]
 > Every **▶ Ask Grok** button opens [grok.com](https://grok.com) with a ready-made prompt. Every **Send to Grok Bot** block is a message you paste into Grok Bot, which then works on its cloud computer.
 
+> [!NOTE]
+> **Using Claude instead of Grok?** Same repo, same two starts. Point Claude Code at this folder: it reads [CLAUDE.md](CLAUDE.md) for the course, and [desk/CLAUDE.md](desk/CLAUDE.md) for the 24/7 desk.
+
 ---
 
 ## ⚡ What is this?
