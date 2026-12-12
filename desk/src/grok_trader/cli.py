@@ -6,6 +6,7 @@ import json
 import os
 import platform
 import signal
+import subprocess
 import sys
 import threading
 from pathlib import Path
@@ -265,6 +266,17 @@ def tick(
         raise typer.Exit(1)
 
 
+def _pid_alive(pid: int) -> bool:
+    """Is that process still running? os.kill(pid, 0) would TERMINATE it on Windows, so ask tasklist there."""
+    if os.name == "nt":
+        out = subprocess.run(
+            ["tasklist", "/fi", f"pid eq {pid}", "/nh"], capture_output=True, text=True
+        ).stdout
+        return str(pid) in out
+    os.kill(pid, 0)
+    return True
+
+
 @app.command()
 def status(
     config: Path | None = typer.Option(None, "--config", "-c"),
@@ -279,8 +291,7 @@ def status(
     alive = False
     if pid_file.exists():
         try:
-            os.kill(int(pid_file.read_text()), 0)
-            alive = True
+            alive = _pid_alive(int(pid_file.read_text()))
         except (OSError, ValueError):
             alive = False
     beats, risk, exe = b.read("heartbeats", {}) or {}, b.read("risk", {}) or {}, b.read("execution", {}) or {}

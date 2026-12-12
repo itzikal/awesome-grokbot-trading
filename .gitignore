@@ -18,3 +18,4 @@ desk/desk.yaml
 desk/.desk/
 *.egg-info/
 .pytest_cache/
+desk/.atsa/

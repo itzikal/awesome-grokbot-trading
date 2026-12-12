@@ -11,7 +11,7 @@ if [ ! -d .venv ]; then
   "$PY" -m venv .venv
 fi
 # shellcheck disable=SC1091
-source .venv/bin/activate
+source .venv/bin/activate 2>/dev/null || source .venv/Scripts/activate  # Scripts/ on Windows
 python -m pip install --upgrade pip --quiet
 python -m pip install -e ".[dev]" --quiet
 
